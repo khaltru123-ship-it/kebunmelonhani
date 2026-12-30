@@ -1,0 +1,67 @@
+/* ===== Suasana kebun hidroponik: latar + elemen bergerak ===== */
+.decor{position:absolute;pointer-events:none;display:block}
+.hero,.spot,.ig,.story,.strip,#koleksi,#pesan,#faq{position:relative;isolation:isolate;overflow:hidden}
+
+/* Latar hero: foto rumah tanam, bergerak pelan */
+.hero-photo{inset:0;z-index:-3;background:url(/images/bg-rumah-tanam.webp) center 45%/cover;animation:breathe 24s ease-in-out infinite alternate}
+.hero-shade{inset:0;z-index:-2;background:linear-gradient(95deg,#1f3a22eb 0%,#24422ac7 40%,#2a4b2d66 75%,#2f523059 100%)}
+.sunrays{z-index:-1;top:-20%;left:20%;width:70%;height:120%;background:repeating-linear-gradient(112deg,transparent 0 60px,#fff6c42b 90px 120px,transparent 150px 230px);-webkit-mask-image:radial-gradient(closest-side,#000,transparent);mask-image:radial-gradient(closest-side,#000,transparent);animation:rays 9s ease-in-out infinite alternate}
+.hero .ht{z-index:2}.ht p,h1{text-shadow:0 2px 18px #10231355}.hp{box-shadow:0 0 0 8px #ffffff1f,0 30px 60px #0e1f1166}
+
+/* Latar bagian terang: tanaman hidroponik tampak samar */
+#koleksi{background:linear-gradient(180deg,var(--c) 0,#fff9e9bd 16%,#fff9e9ad 80%,var(--c)),url(/images/bg-lorong.webp) center/cover}
+#faq{background:linear-gradient(180deg,var(--c) 0,#fff9e9b3 30%,#fff9e9cc),url(/images/bg-rumah-tanam.webp) center/cover}
+
+/* Sulur melon bergoyang */
+.vines{inset:0 0 auto;height:0;z-index:1}
+.vines-strip,.vines-story{z-index:-1}
+.vine{position:absolute;top:-6px;overflow:visible;transform-origin:45px 0;animation:swing var(--dur) ease-in-out var(--delay) infinite alternate;filter:drop-shadow(0 6px 8px #0d1f1033)}
+
+/* Rumpun daun di sudut */
+.corner{width:clamp(110px,17vw,250px);aspect-ratio:1;z-index:-1;opacity:.92}
+.corner svg{width:100%;height:100%;overflow:visible}
+.corner .sway{transform-origin:2px 2px;animation:swing var(--dur) ease-in-out var(--delay) infinite alternate}
+.corner.tl{top:-24px;left:-24px}.corner.tr{top:-24px;right:-24px;scale:-1 1}.corner.bl{bottom:-24px;left:-24px;scale:1 -1}.corner.br{bottom:-24px;right:-24px;scale:-1 -1}
+
+/* Kupu-kupu */
+.butterfly{z-index:3;animation:flutter 16s ease-in-out infinite alternate}
+.butterfly .wing{transform-origin:0 0;animation:flap .32s ease-in-out infinite alternate}
+.bf-hero{left:40%;top:16%}.bf-hero2{left:88%;top:68%;scale:.75;animation-duration:21s;animation-delay:-8s}.bf-story{left:36%;top:52%;animation-duration:19s}
+
+/* Daun berjatuhan */
+.fall{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.fall>span{position:absolute;top:-48px;width:var(--size);opacity:.6;animation:fall var(--dur) linear var(--delay) infinite}
+.fall svg{width:100%;animation:spin 3.4s ease-in-out var(--delay) infinite alternate}
+
+/* Pipa hidroponik */
+.rack{display:flex;justify-content:center;overflow:hidden;line-height:0}
+.rack svg{flex:none;width:120px;height:130px}
+.rack-top{background:linear-gradient(#dcebc4,var(--c));padding-top:10px}
+.rack-bottom{background:linear-gradient(var(--c),#dcebc4)}
+.rack .crop{transform-origin:60px 82px;animation:swing var(--dur) ease-in-out var(--delay) infinite alternate}
+.rack .water{animation:flow 1.1s linear infinite}
+.rack .drop{animation:drip 2.2s ease-in var(--delay) infinite}
+.intro{margin-top:80px}
+
+@keyframes swing{from{rotate:-3.5deg}to{rotate:3.5deg}}
+@keyframes breathe{from{scale:1}to{scale:1.09}}
+@keyframes rays{from{opacity:.45;translate:-3% 0}to{opacity:1;translate:4% 0}}
+@keyframes flutter{0%{translate:0 0;rotate:-10deg}25%{translate:70px -46px;rotate:14deg}50%{translate:150px 12px;rotate:-6deg}75%{translate:60px 60px;rotate:-18deg}100%{translate:-50px -10px;rotate:10deg}}
+@keyframes flap{from{scale:1 1}to{scale:.25 1}}
+@keyframes fall{0%{translate:0 0}25%{translate:40px 27vh}50%{translate:-20px 55vh}75%{translate:36px 82vh}100%{translate:-10px calc(100vh + 70px)}}
+@keyframes spin{from{rotate:-45deg}to{rotate:55deg}}
+@keyframes flow{to{stroke-dashoffset:-24}}
+@keyframes drip{0%{translate:0 -4px;opacity:0}25%{opacity:1}100%{translate:0 16px;opacity:0}}
+
+@media(max-width:900px){
+.strip figure:nth-of-type(3){justify-self:end}
+.story>.decor{grid-column:auto!important;grid-row:auto!important}
+.hero-shade{background:linear-gradient(180deg,#27462a66,#213f25b8 55%,#1f3a22e6)}
+.hide-sm{display:none}.vines-hero .vine{scale:.62;transform-origin:45px 0}
+.vines-strip .vine,.vines-story .vine{scale:.7}
+.bf-hero{left:12%;top:36%}.bf-hero2{display:none}
+.corner{width:104px;opacity:.85}
+.fall>span:nth-child(even){display:none}
+.rack svg{width:84px;height:91px}
+.intro{margin-top:48px}}
+@media(prefers-reduced-motion:reduce){.fall,.butterfly{display:none}}
